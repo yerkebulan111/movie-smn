@@ -1,0 +1,54 @@
+{{define "title"}}Profile{{end}}
+
+{{define "content"}}
+<div class="container">
+    <section class="profile-section">
+        <h1>My Profile</h1>
+        <div class="profile-card">
+            <div class="profile-info">
+                <div class="profile-field">
+                    <label>Username:</label>
+                    <span>{{.User.Username}}</span>
+                </div>
+                <div class="profile-field">
+                    <label>Email:</label>
+                    <span>{{.User.Email}}</span>
+                </div>
+                <div class="profile-field">
+                    <label>Role:</label>
+                    <span>{{.User.Role}}</span>
+                </div>
+                <div class="profile-field">
+                    <label>Member Since:</label>
+                    <span>{{.User.CreatedAt.Format "January 2, 2006"}}</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="profile-stats">
+            <h2>Statistics</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3 id="watchlist-count">0</h3>
+                    <p>Movies in Watchlist</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="friends-count">0</h3>
+                    <p>Friends</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="friends-list">
+            <h2>My Friends</h2>
+            <div id="friends-list">
+                <!-- Friends will be loaded here -->
+            </div>
+        </div>
+    </section>
+</div>
+{{end}}
+
+{{define "scripts"}}
+<script src="../static/js/profile.js"></script>
+{{end}}
